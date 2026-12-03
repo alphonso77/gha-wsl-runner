@@ -27,3 +27,7 @@ You touch the box with a keyboard once (Windows setup, one admin PowerShell past
 - **One runner per host.** Two runners on one box fight over the same Docker daemon and ports.
 - **No auto-fallback.** The workflow picks its runner from a repo variable (`runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}`); a human flips it. A dead runner means queued jobs until you flip it back.
 - **Private repos only.** A self-hosted runner executes whatever a workflow sends it. Never attach one to a public repo that accepts fork PRs.
+
+## Watching the runners
+
+[infra-status](https://github.com/alphonso77/infra-status) shows what each runner is doing, from GitHub's side and from the runner's own log, in a terminal or a macOS menu-bar icon.
