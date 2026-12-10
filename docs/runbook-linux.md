@@ -38,7 +38,7 @@ scripts/mac/sshsh <host> scripts/linux/setup-host.sh LAN_CIDR=<lan>
 scripts/mac/sshsh <host> scripts/linux/install-docker.sh LINUX_USER=<user>
 ssh <host> 'timedatectl | grep synchronized; df -h /; sudo -u <user> docker run --rm hello-world | head -3'
 ```
-`setup-host.sh` grows the disk to its full size, turns on automatic security updates (a reboot, if needed, happens at 04:00), installs a firewall that allows SSH and mDNS from your LAN only, and blocks Wi-Fi and Bluetooth. The check should print `System clock synchronized: yes`, a full-size disk, and Docker's greeting.
+`setup-host.sh` grows the disk to its full size, turns on automatic security updates (a reboot, if needed, happens at 04:00), installs a firewall that allows SSH and mDNS from your LAN only, and blocks Wi-Fi and Bluetooth. It also installs `libatomic1`, which the Node.js release binaries that `actions/setup-node` downloads need from Node 26 on ("error while loading shared libraries: libatomic.so.1" without it). The check should print `System clock synchronized: yes`, a full-size disk, and Docker's greeting.
 
 ## 5. Register the runner
 
