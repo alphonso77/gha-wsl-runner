@@ -10,6 +10,8 @@ if lvs ubuntu-vg/ubuntu-lv >/dev/null 2>&1; then lvextend -r -l +100%FREE /dev/u
 
 apt-get update -qq && apt-get upgrade -y -qq
 apt-get install -y -qq unattended-upgrades ufw avahi-daemon rfkill >/dev/null   # avahi makes <hostname>.local resolve
+# The Node.js release binaries (actions/setup-node; Node 26 and later) link against libatomic.
+apt-get install -y -qq libatomic1 >/dev/null
 
 # Security updates install themselves; a needed reboot happens at 04:00.
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'CONF'
