@@ -2,6 +2,8 @@
 
 About an hour. No Windows, no WSL, no cmd.exe quoting: plain bash over SSH. `<host>` is the SSH alias you give the box, `<user>` its Linux account, `<lan>` your network (e.g. `192.168.0.0/24`).
 
+Make the box a runner only: a runner executes the code of every PR it picks up, so keep keys and scheduled jobs on another machine. (The fratellisoftware repo records this as its ADR-0007, under `docs/adr/`.)
+
 Needs: a mini PC with wired Ethernet, a USB stick (8 GB+), a monitor and keyboard for the install, `gh` logged in as an admin of the target repo, and a router where you can reserve an IP.
 
 ## 1. Before you wipe the disk
